@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow">
+  <title>Open Speech Transcription, Dictation & Captioning Reference 2026</title>
+  <meta name="description" content="CC BY 4.0 field handbook comparing browser speech-to-text, SRT subtitle generation, voice notes, meeting transcription, and open-source ASR workflows.">
+  <style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 860px; margin: 36px auto; padding: 0 22px; line-height: 1.65; color: #1a202c; }
+h1 { font-size: 28px; border-bottom: 2px solid #0f766e; padding-bottom: 10px; }
+h2 { font-size: 20px; margin-top: 28px; color: #115e59; }
+.lead { font-size: 16px; color: #334155; background: #f0fdfa; padding: 14px 16px; border-left: 4px solid #0f766e; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+th, td { border: 1px solid #cbd5e1; padding: 9px 11px; text-align: left; vertical-align: top; }
+th { background: #f0fdfa; font-weight: 600; }
+a { color: #0f766e; text-decoration: none; }
+a:hover { text-decoration: underline; }
+pre { background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: 6px; overflow-x: auto; font-size: 13px; }
+.footer { margin-top: 32px; font-size: 13px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 12px; }
+</style>
+</head>
+<body>
+
+<h1>Open Speech Transcription, Dictation &amp; Captioning Reference (2026)</h1>
+<p class="lead">A vendor-neutral CC BY 4.0 technical reference for journalists, translators, educators, and accessibility teams comparing browser-based ASR transcription, dictation notes, subtitle generation, and local open-source CLI pipelines.</p>
+
+<h2>1. Transcription &amp; Subtitle Tool Selection Matrix</h2>
+<table>
+  <thead><tr><th>Workflow Need</th><th>Browser Web Utility</th><th>Open-Source Local Companion</th></tr></thead>
+  <tbody>
+    <tr><td>Fast Browser Whisper Speech-to-Text</td><td><a href="https://whisper-ai.app/">Whisper AI Online Transcription</a> (<a href="https://whisper-ai.app/fr">FR</a> · <a href="https://whisper-ai.app/it">IT</a>)</td><td><a href="https://github.com/ggml-org/whisper.cpp">whisper.cpp</a></td></tr>
+    <tr><td>Video-to-Text &amp; SRT Subtitle Export</td><td><a href="https://whisper-ai.app/tools/srt-generator">Whisper SRT Generator</a> · <a href="https://whisper-ai.app/tools/video-to-text">Video to Text</a></td><td><a href="https://aegisub.org/">Aegisub</a></td></tr>
+    <tr><td>Open Speech Model Exploration</td><td><a href="https://whisper-ai.app/model/omnivoice">OmniVoice Model Demo</a></td><td><a href="https://alphacephei.com/vosk/">Vosk Offline ASR</a></td></tr>
+    <tr><td>Live Voice Notes &amp; Multilingual Dictation</td><td><a href="https://speechnotes.org/">Speech Notes</a> (<a href="https://speechnotes.org/speech-to-text">Editor</a> · <a href="https://speechnotes.org/es">ES</a> · <a href="https://speechnotes.org/pt">PT</a> · <a href="https://speechnotes.org/pl">PL</a>)</td><td>Obsidian / Markdown local notes</td></tr>
+    <tr><td>Meeting Audio Conversion &amp; Transcripts</td><td><a href="https://audioconvert.app/">Audio Convert Online</a> · <a href="https://audioconvert.app/meeting-transcript-generator">Meeting Transcript Generator</a></td><td><a href="https://ffmpeg.org/">FFmpeg</a></td></tr>
+  </tbody>
+</table>
+
+<h2>2. Practical Accuracy &amp; WCAG Captioning Checklist</h2>
+<ol>
+  <li><strong>Normalize Input Audio:</strong> Convert noisy phone or webinar recordings to 16 kHz mono WAV before transcription using <a href="https://ffmpeg.org/">FFmpeg</a> or <a href="https://audioconvert.app/">Audio Convert</a>.</li>
+  <li><strong>Draft Multilingual Transcripts Rapidly:</strong> Run first-pass transcription in <a href="https://whisper-ai.app/">Whisper AI</a> or live dictation in <a href="https://speechnotes.org/speech-to-text">Speech Notes</a>, preserving timestamps for easy verification.</li>
+  <li><strong>Format Clean Subtitles:</strong> Export timecoded captions via <a href="https://whisper-ai.app/tools/srt-generator">SRT Generator</a>, keeping cue durations between 1.5 and 6 seconds and checking speaker changes in <a href="https://aegisub.org/">Aegisub</a>.</li>
+</ol>
+<pre><code>ffmpeg -i webinar.mp4 -vn -ac 1 -ar 16000 -af "afftdn=nf=-25" webinar_clean.wav</code></pre>
+<p class="footer">Licensed under CC BY 4.0 · Open transcription and captioning workflow documentation.</p>
+
+</body>
+</html>
